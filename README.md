@@ -115,7 +115,7 @@ with open("template.html") as htmlfile:
 
 ## Built With
 
-* [pyPdf](http://pybrary.net/pyPdf/) - A Pure-Python library built as a PDF toolkit
+* [pypdf](https://github.com/py-pdf/pypdf) - A Pure-Python library built as a PDF toolkit
 * [reportlab](https://www.reportlab.com/) - An Open Source Python library for generating PDFs and graphics.
 * [pdfkit](https://pypi.org/project/pdfkit/) -  Wrapper for wkhtmltopdf utility to convert HTML to PDF using Webkit
 

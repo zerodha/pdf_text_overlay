@@ -9,8 +9,8 @@
 """
 from io import BytesIO
 
-from PyPDF2 import PdfReader
-from PyPDF2 import PdfWriter
+from pypdf import PdfReader
+from pypdf import PdfWriter
 
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase import pdfmetrics
@@ -182,11 +182,11 @@ class WriteToPDF(object):
         # Pages begin with numeric 0
         for page_no in range(len(original_pdf.pages)):
             configuration = config_var_map.get(page_no)
-            page = original_pdf.pages[page_no]
+            # pypdf 7 only merges into a page that belongs to a writer
+            page = output.add_page(original_pdf.pages[page_no])
             if configuration:
                 new_pdf = PdfReader(self.create_new_pdf(configuration))
                 page.merge_page(new_pdf.pages[0])
-            output.add_page(page)
 
         return output
 

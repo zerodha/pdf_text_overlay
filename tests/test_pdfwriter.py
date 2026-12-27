@@ -12,8 +12,7 @@ from mock import patch
 
 from pdf_text_overlay import ConditionalCoordinatesNotFound
 from reportlab.lib.utils import ImageReader
-from PyPDF2 import PdfFileWriter
-from PyPDF2.pdf import PageObject
+from pypdf import PageObject
 
 
 class TestWriteToPDF:
@@ -89,11 +88,9 @@ class TestWriteToPDF:
         pdf = pdf_writer_inst.create_new_pdf(configuration)
         assert pdf is not None
 
-    @patch.object(PageObject, "mergePage")
-    @patch.object(PdfFileWriter, "addPage")
-    def test_edit_and_save_pdf(self, mock_merge, mock_add, pdf_writer_inst):
+    @patch.object(PageObject, "merge_page")
+    def test_edit_and_save_pdf(self, mock_merge, pdf_writer_inst):
         pdf_writer_inst.values['gender'] = 'Male'
         output = pdf_writer_inst.edit_and_save_pdf()
-        assert output is not None
+        assert len(output.pages) == 3
         assert mock_merge.call_count == 3
-        assert mock_add.call_count == 3
