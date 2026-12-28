@@ -166,8 +166,9 @@ class WriteToPDF(object):
 
     def __set_font_size(self, can, config_data):
         """Set font size."""
-        if 'font_size' in config_data:
-            can.setFont('font_style', config_data["font_size"])
+        can.setFont(
+            'font_style', config_data.get("font_size", self.font_size)
+        )
 
     def edit_and_save_pdf(self):
         """Return file object."""
@@ -200,7 +201,7 @@ def pdf_writer(original_pdf, configuration, data, font, font_size=10):
     :param values (dict): values to be printed
     :param font (file obj): font
     """
-    x = WriteToPDF(original_pdf, configuration, data, font)
+    x = WriteToPDF(original_pdf, configuration, data, font, font_size)
     output = x.edit_and_save_pdf()
     return output
 
