@@ -21,7 +21,7 @@ setup(
     download_url='https://github.com/shridarpatil/pdf_writer/archive/%s.tar.gz' % version, # noqa
     keywords=['pdf writer', 'Pdf Editor'],  # arbitrary keywords
     classifiers=[],
-    install_requires=['pyPdf', 'reportlab'],
+    install_requires=['pypdf>=3.4.1', 'reportlab', 'pdfkit', 'jinja2'],
     test_suite='tests',
     tests_require=['pytest', 'flake8', 'mock'],
     setup_requires=['pytest-runner']

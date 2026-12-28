@@ -1,4 +1,4 @@
-PyPDF2==3.0.3
+pypdf>=3.4.1
 reportlab
 pdfkit
 jinja2
